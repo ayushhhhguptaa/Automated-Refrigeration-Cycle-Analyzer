@@ -1,11 +1,5 @@
 # 🧊 Automated Refrigeration Cycle Analyzer
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/CoolProp-6.4%2B-green" />
-  <img src="https://img.shields.io/badge/Matplotlib-3.5%2B-orange?logo=matplotlib" />
-  <img src="https://img.shields.io/badge/License-MIT-lightgrey" />
-</p>
 
 > A Python-based thermodynamic simulation tool for analysing **ideal vapour-compression refrigeration cycles** across industrial refrigerants — R-134a, R-410A, and Ammonia (R-717) — using the **CoolProp** property database and **Matplotlib** visualisation.
 
@@ -167,13 +161,13 @@ numpy>=1.21.0
 
 ### Quick Start (Single Fluid)
 
-Edit the `USER INPUTS` block at the bottom of `refrigeration_analyzer.py`:
+E
 
 ```python
 FLUID        = 'R134a'     # 'R134a' | 'R410A' | 'Ammonia'
-T_EVAP_C     = -10.0       # Evaporator temperature [°C]
-T_COND_C     =  40.0       # Condenser temperature  [°C]
-Q_COOLING_KW =  10.0       # Required cooling capacity [kW]
+T_EVAP_C     = user input     # Evaporator temperature [°C]
+T_COND_C     =  user input     # Condenser temperature  [°C]
+Q_COOLING_KW =  user input      # Required cooling capacity [kW]
 ```
 
 Then run:
@@ -263,59 +257,7 @@ Simply change the `FLUID` string. Supported CoolProp identifiers:
 =================================================================
 ```
 
----
 
-## 🔭 Future Scope
-
-### Short-Term Enhancements
-
-- **Non-Ideal Compressor Efficiency** (`η_isentropic`): Replace the ideal isentrope with:
-  $h_{2,real} = h_1 + \frac{h_{2,ideal} - h_1}{\eta_s}$
-  where $\eta_s$ is the isentropic efficiency (typically 0.70–0.85).
-
-- **Superheating & Subcooling**: Add degree-of-superheat at compressor inlet and subcooling at expansion valve inlet to model more realistic cycles.
-
-- **Pressure Drop Losses**: Include frictional pressure drops in heat exchangers.
-
-### Medium-Term Roadmap
-
-- **Two-Stage Compression with Flash Intercooler**: For large pressure ratios (e.g., Ammonia at very low evaporating temperatures), split compression into two stages with intermediate flash cooling to improve COP by 10–25%.
-
-- **Cascade Refrigeration Cycles**: Model two separate cycles coupled through a heat exchanger for achieving temperatures below –60 °C (e.g., CO₂/Ammonia cascade).
-
-- **T-s Diagram Generator**: Add a Temperature–Entropy diagram alongside the P-h diagram for visualising entropy generation and irreversibilities.
-
-- **Interactive GUI**: Build a `tkinter` or `Streamlit` web interface with sliders for operating conditions and real-time COP updates.
-
-### Long-Term Vision
-
-- **Vapour Absorption Cycle Modelling**: Extend to LiBr-Water or NH₃-Water absorption systems.
-- **Exergy (Second-Law) Analysis**: Quantify irreversibilities at each component to identify optimisation targets.
-- **System Optimisation Loop**: Use `scipy.optimize` to find optimal evaporating/condensing temperatures maximising COP subject to heat exchanger area constraints.
-- **Refrigerant Selection Automation**: Auto-rank fluids by COP, GWP, system pressure, and safety classification for a given application.
-
----
-
-## 📁 Repository Structure
-
-```
-refrigeration-cycle-analyzer/
-│
-├── refrigeration_analyzer.py   # Main simulation module (all classes)
-├── requirements.txt            # Python dependencies
-├── README.md                   # This file
-│
-└── outputs/                    # Auto-generated diagrams
-    ├── ph_diagram_R134a.png
-    ├── ph_diagram_R410A.png
-    └── ph_diagram_Ammonia.png
-```
-
----
-
-## 📄 License
-
-This project is released under the **MIT License**. See `LICENSE` for details.
 
 ---
 
