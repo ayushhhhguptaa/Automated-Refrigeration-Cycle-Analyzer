@@ -1,1 +1,0 @@
-# Automated-Refrigeration-Cycle-Analyzer
